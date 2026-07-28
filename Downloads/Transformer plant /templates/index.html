@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VegGuard AI - Transformer Vegetation Risk</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-bolt"></i>
+            <span>VegGuard AI</span>
+        </div>
+        <div class="nav-badge">
+            <i class="fas fa-microchip"></i> Powered by Amazon Bedrock
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Transformer Vegetation Risk Assessment</h1>
+            <p>Upload an image of any electrical transformer — our AI detects surrounding vegetation, predicts growth timelines, and alerts you before outages happen.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <i class="fas fa-eye"></i>
+                    <span>AI Vision Detection</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>24-Month Growth Forecast</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Outage Prevention</span>
+                </div>
+            </div>
+        </section>
+
+        <main>
+            <!-- How It Works -->
+            <section class="how-it-works">
+                <h2><i class="fas fa-cogs"></i> How It Works</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <i class="fas fa-camera step-icon"></i>
+                        <h4>Upload Image</h4>
+                        <p>Take a photo of any transformer with nearby vegetation</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <i class="fas fa-brain step-icon"></i>
+                        <h4>AI Analysis</h4>
+                        <p>Claude Vision identifies species, estimates distances & density</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <i class="fas fa-seedling step-icon"></i>
+                        <h4>Growth Prediction</h4>
+                        <p>Seasonal growth model projects month-by-month encroachment</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <i class="fas fa-exclamation-triangle step-icon"></i>
+                        <h4>Risk Alert</h4>
+                        <p>Get timeline for when vegetation will cause outage risk</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload Section -->
+            <section class="upload-section" id="upload-section">
+                <h2><i class="fas fa-upload"></i> Analyze Your Transformer</h2>
+                <div class="upload-card">
+                    <div id="drop-zone" class="drop-zone">
+                        <div class="drop-zone-content">
+                            <i class="fas fa-cloud-upload-alt upload-icon-fa"></i>
+                            <p>Drag & drop transformer image here</p>
+                            <span class="btn-browse">Or Browse Files</span>
+                            <small>Supports: PNG, JPG, JPEG, BMP, TIFF (Max 16MB)</small>
+                        </div>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </div>
+
+                    <div id="image-preview" class="image-preview hidden">
+                        <img id="preview-img" alt="Uploaded transformer image">
+                        <button id="remove-image" class="btn-remove" aria-label="Remove image">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <div class="options-panel">
+                        <div class="option-group">
+                            <label for="season-select"><i class="fas fa-leaf"></i> Season:</label>
+                            <select id="season-select">
+                                <option value="auto">Auto-detect (Current)</option>
+                                <option value="spring">🌱 Spring (Mar-May)</option>
+                                <option value="summer">☀️ Summer (Jun-Aug)</option>
+                                <option value="autumn">🍂 Autumn (Sep-Nov)</option>
+                                <option value="winter">❄️ Winter (Dec-Feb)</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="latitude"><i class="fas fa-map-marker-alt"></i> Latitude:</label>
+                            <input type="number" id="latitude" placeholder="e.g., 40.7" step="0.1" min="-90" max="90">
+                        </div>
+                        <div class="option-group">
+                            <label for="longitude"><i class="fas fa-map-marker-alt"></i> Longitude:</label>
+                            <input type="number" id="longitude" placeholder="e.g., -74.0" step="0.1" min="-180" max="180">
+                        </div>
+                    </div>
+
+                    <button id="analyze-btn" class="btn-analyze" disabled>
+                        <i class="fas fa-search"></i> Analyze Vegetation Risk
+                    </button>
+                </div>
+            </section>
+
+            <!-- Sample Images Section -->
+            <section class="samples-section">
+                <h2><i class="fas fa-images"></i> Try With Sample Images</h2>
+                <p class="samples-subtitle">Click any sample below to see how the analysis works</p>
+                <div class="samples-grid">
+                    <div class="sample-card" data-sample="sample1">
+                        <img src="/static/images/sample1.jpg" alt="Transformer surrounded by overgrown bushes">
+                        <div class="sample-overlay">
+                            <span class="sample-badge danger">High Risk</span>
+                        </div>
+                        <div class="sample-info">
+                            <h4>Overgrown Bushes</h4>
+                            <p>Transformer with dense shrubs growing within 1m</p>
+                        </div>
+                    </div>
+                    <div class="sample-card" data-sample="sample2">
+                        <img src="/static/images/sample2.jpg" alt="Transformer with nearby tree branches">
+                        <div class="sample-overlay">
+                            <span class="sample-badge warning">Medium Risk</span>
+                        </div>
+                        <div class="sample-info">
+                            <h4>Tree Branch Overhang</h4>
+                            <p>Tree branches extending toward transformer equipment</p>
+                        </div>
+                    </div>
+                    <div class="sample-card" data-sample="sample3">
+                        <img src="/static/images/sample3.jpg" alt="Transformer with climbing vines">
+                        <div class="sample-overlay">
+                            <span class="sample-badge danger">Critical Risk</span>
+                        </div>
+                        <div class="sample-info">
+                            <h4>Climbing Vines</h4>
+                            <p>Vines growing directly on transformer enclosure</p>
+                        </div>
+                    </div>
+                    <div class="sample-card" data-sample="sample4">
+                        <img src="/static/images/sample4.jpg" alt="Well maintained transformer">
+                        <div class="sample-overlay">
+                            <span class="sample-badge safe">Low Risk</span>
+                        </div>
+                        <div class="sample-info">
+                            <h4>Maintained Site</h4>
+                            <p>Recently cleared transformer with distant vegetation</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading -->
+            <section id="loading" class="loading-section hidden">
+                <div class="loading-content">
+                    <div class="spinner"></div>
+                    <h3>Analyzing with AI...</h3>
+                    <p>Detecting vegetation • Identifying species • Calculating growth trajectories</p>
+                    <div class="loading-steps">
+                        <div class="load-step active"><i class="fas fa-image"></i> Processing Image</div>
+                        <div class="load-step"><i class="fas fa-brain"></i> AI Detection</div>
+                        <div class="load-step"><i class="fas fa-calculator"></i> Growth Modeling</div>
+                        <div class="load-step"><i class="fas fa-clipboard-check"></i> Risk Assessment</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results" class="results-section hidden">
+                <!-- Overall Risk Banner -->
+                <div id="risk-banner" class="risk-banner">
+                    <div class="risk-level">
+                        <span id="risk-icon" class="risk-icon"></span>
+                        <div>
+                            <h2 id="risk-level-text">--</h2>
+                            <p id="risk-summary">--</p>
+                        </div>
+                    </div>
+                    <div class="risk-score">
+                        <span class="score-label">Risk Score</span>
+                        <span id="risk-score-value" class="score-value">0.0</span>
+                    </div>
+                </div>
+
+                <!-- AI Insights (Bedrock) - Moved to top -->
+                <div id="ai-insights-card" class="result-card full-width hidden">
+                    <h3><i class="fas fa-robot"></i> AI Vision Insights (Amazon Bedrock - Claude)</h3>
+                    <div id="ai-insights" class="ai-insights"></div>
+                </div>
+
+                <!-- Vegetation Detections -->
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3><i class="fas fa-leaf"></i> Detected Vegetation</h3>
+                        <div id="vegetation-list" class="vegetation-list"></div>
+                    </div>
+
+                    <!-- Growth Timeline -->
+                    <div class="result-card">
+                        <h3><i class="fas fa-clock"></i> Risk Timeline</h3>
+                        <div id="timeline-content" class="timeline-content"></div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="result-card full-width">
+                    <h3><i class="fas fa-clipboard-list"></i> Maintenance Recommendations</h3>
+                    <div id="recommendations" class="recommendations-list"></div>
+                </div>
+
+                <!-- Detailed Predictions -->
+                <div class="result-card full-width">
+                    <h3><i class="fas fa-chart-bar"></i> Seasonal Growth Predictions</h3>
+                    <div id="growth-details" class="growth-details"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-bolt"></i> VegGuard AI
+                </div>
+                <p>Transformer Vegetation Risk Assessment System</p>
+                <p class="footer-tech">Built with Amazon Bedrock (Claude Vision) • OpenCV • Flask</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
